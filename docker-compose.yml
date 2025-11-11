@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  # API service instance 1
+  api_service_1:
+    build: ./api_service
+    container_name: api_service_1
+    ports:
+      - "5001:5000"   # Optional, only for host access
+    environment:
+      - SERVICE_NAME=Service-1
+
+  # API service instance 2
+  api_service_2:
+    build: ./api_service
+    container_name: api_service_2
+    ports:
+      - "5002:5000"   # Optional, only for host access
+    environment:
+      - SERVICE_NAME=Service-2
+
+  # Streamlit dashboard
+  dashboard:
+    build: ./dashboard
+    container_name: dashboard
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api_service_1
+      - api_service_2
